@@ -1,0 +1,40 @@
+name: Refresh open-source contributions
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/refresh_contributions.py"
+      - ".github/workflows/refresh-contributions.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-contributions
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh public upstream PRs and issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh_contributions.py
+      - name: Commit changes only when needed
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "No contribution changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Update public open-source contributions"
+          git push
