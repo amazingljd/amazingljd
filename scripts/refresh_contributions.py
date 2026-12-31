@@ -39,7 +39,7 @@ def search(qualifiers):
     raise RuntimeError("GitHub search pagination limit reached")
 
 
-def normalize(row, merged_urls, is_pr):
+def normalize(row, merged_urls, is_pr, approved_urls=frozenset()):
     url = row["html_url"]
     match = re.fullmatch(r"https://github\.com/([^/]+/[^/]+)/(?:pull|issues)/(\d+)", url)
     if not match:
@@ -49,7 +49,8 @@ def normalize(row, merged_urls, is_pr):
         return None
     state = "Merged" if is_pr and url in merged_urls else (
         "Closed" if row["state"] == "closed" else
-        "Draft" if is_pr and row.get("draft") else "Open")
+        "Draft" if is_pr and row.get("draft") else
+        "Approved" if is_pr and url in approved_urls else "Open")
     return dict(repo=repo, number=int(number), title=row["title"],
                 url=url, state=state, created_at=row["created_at"])
 
@@ -86,13 +87,18 @@ def rows_by_repo(entries):
 
 def render(prs, issues):
     merged = [r for r in prs if r["state"] == "Merged"]
+    approved = [r for r in prs if r["state"] == "Approved"]
     active = [r for r in prs if r["state"] in ("Open", "Draft")]
     closed = [r for r in prs if r["state"] == "Closed"]
-    summary = (f"**{len(merged)} merged · {len(active)} open · "
+    summary = (f"**{len(merged)} merged · {len(approved)} approved, pending merge · {len(active)} other open · "
                f"{len(closed)} closed without merge · {len(issues)} issues**")
     parts = [summary, "", "### Merged", ""]
     parts.extend(rows_by_repo(merged) if merged else ["No merged pull requests yet."])
-    parts.extend(["", "### Open pull requests", ""])
+    if approved:
+        parts.extend(["", "### Approved · Pending Merge", "",
+                      "Review approved; required CI or other merge gates may still be pending.", ""])
+        parts.extend(rows_by_repo(approved))
+    parts.extend(["", "### Other open pull requests", ""])
     parts.extend(rows_by_repo(active) if active else ["No open pull requests."])
     parts.extend(["", "<details>", f"<summary>Closed without merge ({len(closed)})</summary>", ""])
     parts.extend(f"- [{safe(r['repo'])}](https://github.com/{r['repo']}) · {item(r)}" for r in closed)
@@ -105,11 +111,16 @@ def render(prs, issues):
 def main():
     raw_prs = search("is:pr")
     raw_merged = search("is:pr is:merged")
+    raw_approved = search("is:pr is:open review:approved")
     raw_issues = search("is:issue")
     merged_urls = {r["html_url"] for r in raw_merged}
     if not merged_urls.issubset({r["html_url"] for r in raw_prs}):
         raise RuntimeError("Inconsistent PR search results; retry later")
-    prs = [r for row in raw_prs if (r := normalize(row, merged_urls, True))]
+    approved_urls = {r["html_url"] for r in raw_approved}
+    open_urls = {r["html_url"] for r in raw_prs if r["state"] == "open"}
+    if not approved_urls.issubset(open_urls) or approved_urls & merged_urls:
+        raise RuntimeError("Inconsistent approved PR search results; retry later")
+    prs = [r for row in raw_prs if (r := normalize(row, merged_urls, True, approved_urls))]
     issues = [r for row in raw_issues if (r := normalize(row, set(), False))]
     if not prs:
         raise RuntimeError("No upstream PRs returned; README unchanged")
