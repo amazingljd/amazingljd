@@ -6,7 +6,7 @@ HUST / ICT, CAS
 ## Open Source Contributions
 
 <!-- CONTRIBUTIONS:START -->
-**4 merged · 3 approved, pending merge · 10 other open · 2 closed without merge · 3 issues**
+**4 merged · 5 approved, pending merge · 9 other open · 2 closed without merge · 3 issues**
 
 ### Merged
 
@@ -22,6 +22,7 @@ Review approved; required CI or other merge gates may still be pending.
 
 | Project | Pull requests |
 | --- | --- |
+| [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11671](https://github.com/flashinfer-ai/flashinfer/pull/11671) fix(gdn\_decode): check initial\_state\_indices dtype before the backend choice<br>[#11407](https://github.com/flashinfer-ai/flashinfer/pull/11407) fix(gdn\_decode): accept int64 slot indices on the bf16 state path |
 | [NVIDIA/cudnn-frontend](https://github.com/NVIDIA/cudnn-frontend) | [#3270](https://github.com/NVIDIA/cudnn-frontend/pull/3270) perf(linear-attention): roll steep KDA dGate suffix products<br>[#3255](https://github.com/NVIDIA/cudnn-frontend/pull/3255) fix(linear-attention): stabilize steep-decay Hopper KDA forward and backward |
 | [sgl-project/sglang](https://github.com/sgl-project/sglang) | [#62387](https://github.com/sgl-project/sglang/pull/62387) attention: Keep Helion KDA diagonal blocks exact under steep unbounded gates |
 
@@ -31,7 +32,6 @@ Review approved; required CI or other merge gates may still be pending.
 | --- | --- |
 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#78740](https://github.com/vllm-project/vllm/pull/78740) Support batch invariance for Kimi Linear<br>[#78685](https://github.com/vllm-project/vllm/pull/78685) Keep context splits batch invariant<br>[#78410](https://github.com/vllm-project/vllm/pull/78410) Fix Mamba-2 prefill precision loss after strong decay in a chunk<br>[#75920](https://github.com/vllm-project/vllm/pull/75920) Route Kimi Linear softplus prefill to FlashKDA on SM90 |
 | [sgl-project/sglang](https://github.com/sgl-project/sglang) | [#62143](https://github.com/sgl-project/sglang/pull/62143) attention: Keep zero log-decay terms in the Triton GDN chunk prefill<br>[#62140](https://github.com/sgl-project/sglang/pull/62140) attention: Handle float16 with FlashInfer GDN decode and verify<br>[#59841](https://github.com/sgl-project/sglang/pull/59841) kda: Enable FlashKDA softplus prefill for Kimi Linear on SM90 |
-| [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11407](https://github.com/flashinfer-ai/flashinfer/pull/11407) fix(gdn\_decode): accept int64 slot indices on the bf16 state path |
 | [MoonshotAI/FlashKDA](https://github.com/MoonshotAI/FlashKDA) | [#42](https://github.com/MoonshotAI/FlashKDA/pull/42) feat: add softplus and precomputed gate modes with safe steep decay |
 | [vllm-project/FlashKDA](https://github.com/vllm-project/FlashKDA) | [#20](https://github.com/vllm-project/FlashKDA/pull/20) Add softplus-gate KDA prefill for Kimi Linear on SM90 |
 
