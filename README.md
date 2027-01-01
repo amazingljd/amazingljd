@@ -6,15 +6,15 @@ HUST / ICT, CAS
 ## Open Source Contributions
 
 <!-- CONTRIBUTIONS:START -->
-**4 merged · 5 approved, pending merge · 9 other open · 2 closed without merge · 3 issues**
+**5 merged · 4 approved, pending merge · 9 other open · 2 closed without merge · 3 issues**
 
 ### Merged
 
 | Project | Pull requests |
 | --- | --- |
+| [sgl-project/sglang](https://github.com/sgl-project/sglang) | [#62387](https://github.com/sgl-project/sglang/pull/62387) attention: Keep Helion KDA diagonal blocks exact under steep unbounded gates<br>[#62386](https://github.com/sgl-project/sglang/pull/62386) attention: Bound per-step log decay in the Mamba-2 SSD prefix sum |
 | [vllm-project/vllm](https://github.com/vllm-project/vllm) | [#78510](https://github.com/vllm-project/vllm/pull/78510) Tune batch-invariant Qwen3-30B FP8 on Hopper<br>[#78248](https://github.com/vllm-project/vllm/pull/78248) Fix Triton GDN prefill crash when sequences x value heads reaches 65536 |
 | [fla-org/flash-linear-attention](https://github.com/fla-org/flash-linear-attention) | [#2364](https://github.com/fla-org/flash-linear-attention/pull/2364) Compile the TileLang KDA backward for small head dimensions |
-| [sgl-project/sglang](https://github.com/sgl-project/sglang) | [#62386](https://github.com/sgl-project/sglang/pull/62386) attention: Bound per-step log decay in the Mamba-2 SSD prefix sum |
 
 ### Approved · Pending Merge
 
@@ -24,7 +24,6 @@ Review approved; required CI or other merge gates may still be pending.
 | --- | --- |
 | [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer) | [#11671](https://github.com/flashinfer-ai/flashinfer/pull/11671) fix(gdn\_decode): check initial\_state\_indices dtype before the backend choice<br>[#11407](https://github.com/flashinfer-ai/flashinfer/pull/11407) fix(gdn\_decode): accept int64 slot indices on the bf16 state path |
 | [NVIDIA/cudnn-frontend](https://github.com/NVIDIA/cudnn-frontend) | [#3270](https://github.com/NVIDIA/cudnn-frontend/pull/3270) perf(linear-attention): roll steep KDA dGate suffix products<br>[#3255](https://github.com/NVIDIA/cudnn-frontend/pull/3255) fix(linear-attention): stabilize steep-decay Hopper KDA forward and backward |
-| [sgl-project/sglang](https://github.com/sgl-project/sglang) | [#62387](https://github.com/sgl-project/sglang/pull/62387) attention: Keep Helion KDA diagonal blocks exact under steep unbounded gates |
 
 ### Other open pull requests
 
